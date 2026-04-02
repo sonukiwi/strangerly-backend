@@ -1,0 +1,55 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Test Chat</title>
+  </head>
+  <body>
+    <h2>Socket Test</h2>
+
+    <input id="msg" placeholder="Type message" />
+    <button onclick="sendMessage()">Send</button>
+    <button onclick="next()">Next</button>
+
+    <ul id="chat"></ul>
+
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+
+    <script>
+      const socket = io("http://localhost:5000");
+
+      socket.on("connect", () => {
+        console.log("Connected:", socket.id);
+        socket.emit("join_queue");
+      });
+
+      socket.on("matched", () => {
+        console.log("Matched!");
+        addMessage("System: Connected to stranger");
+      });
+
+      socket.on("message", (msg) => {
+        addMessage("Stranger: " + msg);
+      });
+
+      socket.on("stranger_disconnected", () => {
+        addMessage("System: Stranger disconnected");
+      });
+
+      function sendMessage() {
+        const msg = document.getElementById("msg").value;
+        socket.emit("message", msg);
+        addMessage("You: " + msg);
+      }
+
+      function next() {
+        socket.emit("next");
+      }
+
+      function addMessage(text) {
+        const li = document.createElement("li");
+        li.innerText = text;
+        document.getElementById("chat").appendChild(li);
+      }
+    </script>
+  </body>
+</html>

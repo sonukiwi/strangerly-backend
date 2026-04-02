@@ -1,0 +1,31 @@
+{
+    "SOCKET": {
+        "CUSTOM_EVENTS": {
+            "CLIENT_TO_SERVER": {
+                "JOIN_QUEUE": {
+                    "NAME": "join_queue"
+                },
+                "MESSAGE": {
+                    "NAME": "message"
+                },
+                "DISCONNECT": {
+                    "NAME": "disconnect"
+                },
+                "NEXT": {
+                    "NAME": "next"
+                }
+            },
+            "SERVER_TO_CLIENT": {
+                "MATCHED": {
+                    "NAME": "matched"
+                },
+                "MESSAGE": {
+                    "NAME": "message"
+                },
+                "STRANGER_DISCONNECTED": {
+                    "NAME": "stranger_disconnected"
+                }
+            }
+        }
+    }
+}
